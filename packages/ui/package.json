@@ -35,7 +35,8 @@
     }
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json"
+    "build": "tsc -p tsconfig.json",
+    "test": "pnpm --dir ../core run build && pnpm run build && vitest run"
   },
   "peerDependencies": {
     "@emotion/react": "^11.14.0",
@@ -47,7 +48,14 @@
   "devDependencies": {
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.5",
-    "typescript": "^5.8.0"
+    "typescript": "^5.8.0",
+    "vitest": "3.2.7",
+    "@emotion/react": "11.14.0",
+    "@emotion/styled": "11.14.1",
+    "@mui/joy": "5.0.0-beta.52",
+    "highlight.js": "11.12.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
   },
   "dependencies": {
     "@agent-common/core": "workspace:^0.1.0",

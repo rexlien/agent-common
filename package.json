@@ -1,0 +1,22 @@
+{
+  "name": "agent-common-workspace",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "pnpm -r run build",
+    "test": "pnpm run build && vitest run"
+  },
+  "devDependencies": {
+    "@agent-common/core": "workspace:0.1.0",
+    "@agent-common/ui": "workspace:0.1.0",
+    "agent-hub-sdk": "workspace:0.1.0",
+    "@emotion/react": "11.14.0",
+    "@emotion/styled": "11.14.1",
+    "@mui/joy": "5.0.0-beta.52",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "esbuild": "0.25.12",
+    "typescript": "5.9.3",
+    "vitest": "3.2.7"
+  }
+}
