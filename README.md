@@ -19,6 +19,10 @@ import { createSharedTheme } from '@agent-common/ui/theme';
 import { connectPluginFrame, type PluginManifest } from 'agent-hub-sdk/plugin';
 ```
 
+Try the standalone [ListDetailPage browser fixture](docs/ui-specs/list-detail-page/)
+to inspect split and layered navigation, resizing, and focus behavior with
+the public UI and theme entries.
+
 From a standalone Agent Common checkout, install its own lockfile and run the package or workspace tests. The UI test command builds Core first; the workspace command builds all packages before checking public entries and the graph.
 
 ```sh
