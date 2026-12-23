@@ -1,5 +1,5 @@
 import { build } from 'esbuild';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, realpath, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -37,7 +37,8 @@ export async function buildFixture() {
   return { html, inputs: Object.keys(result.metafile.inputs).sort() };
 }
 
-if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
+const invocation = process.argv[1] && await realpath(process.argv[1]).catch(() => undefined);
+if (invocation && pathToFileURL(invocation).href === import.meta.url) {
   const { html } = await buildFixture();
   const directory = resolve(root, 'dist/list-detail-page');
   await mkdir(directory, { recursive: true });
