@@ -19,12 +19,24 @@ import { createSharedTheme } from '@agent-common/ui/theme';
 import { connectPluginFrame, type PluginManifest } from 'agent-hub-sdk/plugin';
 ```
 
-From the Agent Hub checkout containing this submodule, use the workspace lockfile to build and verify the packages.
+From a standalone Agent Common checkout, install its own lockfile and run the package or workspace tests. The UI test command builds Core first; the workspace command builds all packages before checking public entries and the graph.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm --dir packages/core test
+pnpm --dir packages/ui test
+pnpm --dir packages/sdk test
+pnpm test
+```
+
+Package tests live under each package’s `tests/`; graph and public-entry checks live under `tests/`. They need no Hub source, preload, Electron or IPC. Hub retains tests for its native and runtime adapters, peer resolution, smoke fixtures and visual checks. The moved coverage came from Hub `tests/item-links`, `tests/files` (file and HTML-link predicates, highlighting), `tests/rich-content` (parser assertions), `tests/list-detail`, `tests/plugins/bridge.test.ts` (client-only case), and `tests/agent-common` (shared policy and entry cases). Rendering, plugin host and native cases remain in Hub.
+
+From the Agent Hub checkout containing this submodule, use the Hub workspace lockfile to build and verify the packages.
 
 ```sh
 pnpm install --frozen-lockfile
 pnpm run build:packages
-pnpm exec vitest run tests/agent-common
+pnpm test
 ```
 
 Pack the emitted artifacts locally into an empty directory. The UI tarball uses the packaged Core version through the public export map.
