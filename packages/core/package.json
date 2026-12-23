@@ -1,0 +1,40 @@
+{
+  "name": "@agent-common/core",
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    "./item-links": {
+      "types": "./dist/item-links.d.ts",
+      "default": "./dist/item-links.js"
+    },
+    "./file-links": {
+      "types": "./dist/file-links.d.ts",
+      "default": "./dist/file-links.js"
+    },
+    "./markdown-links": {
+      "types": "./dist/markdown-links.d.ts",
+      "default": "./dist/markdown-links.js"
+    },
+    "./rich-blocks": {
+      "types": "./dist/rich-blocks.d.ts",
+      "default": "./dist/rich-blocks.js"
+    },
+    "./highlighting": {
+      "types": "./dist/highlighting.d.ts",
+      "default": "./dist/highlighting.js"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "highlight.js": "11.12.0",
+    "mdast-util-from-markdown": "2.0.3",
+    "micromark-extension-gfm": "3.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.0"
+  }
+}
